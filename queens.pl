@@ -2,10 +2,16 @@
 % HW5
 
 notdiag(_, _, []).
-notdiag(X, N, [H | T]) :- X + N =\= H, H + N =\= X, S is N + 1, notdiag(X, S, T).
+notdiag(X, N, [H | T]) :- 
+  X + N =\= H, 
+  H + N =\= X, 
+  S is N + 1, 
+  notdiag(X, S, T).
 
 safediag([]).
-safediag([H | T]) :- true.
+safediag([H | T]) :- 
+  notdiag(H, 1, T),
+  safediag(T).
 
 range(1, 0, []).
 range(1, N, [N | T]) :- N >= 1, true.
