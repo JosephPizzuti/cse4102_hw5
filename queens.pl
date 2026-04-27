@@ -22,7 +22,9 @@ range(1, N, [N | T]) :-
 % You may define additional predicates here or above.
 
 queens(N,Qs) :- 
-	range(1,N,Ns), permutation(Ns,Qs), true.
+	range(1,N,Ns), 
+  permutation(Ns,Qs),
+  safediag(Qs).
 	
 % For fancy renderings on SWISH, uncomment the line below and query queens(N, Qs).
 % Leave it commented if not running on SWISH.
