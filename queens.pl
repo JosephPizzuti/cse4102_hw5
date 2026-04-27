@@ -14,7 +14,10 @@ safediag([H | T]) :-
   safediag(T).
 
 range(1, 0, []).
-range(1, N, [N | T]) :- N >= 1, true.
+range(1, N, [N | T]) :- 
+  N >= 1, 
+  Next is N-1,
+  range(1, Next, T).
 
 % You may define additional predicates here or above.
 
